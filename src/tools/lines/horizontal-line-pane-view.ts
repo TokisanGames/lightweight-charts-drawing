@@ -68,6 +68,7 @@ class HorizontalLinePaneRenderer implements IPrimitivePaneRenderer {
           backgroundColor: this._drawing.style.lineColor + 'CC',
           padding: 4,
           borderRadius: 3,
+          align: 'right',
         },
         pixelRatio
       );

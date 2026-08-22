@@ -140,6 +140,7 @@ class FibRetracementPaneRenderer implements IPrimitivePaneRenderer {
             backgroundColor: color + 'CC',
             padding: 3,
             borderRadius: 2,
+            align: 'right',
           },
           pixelRatio
         );
