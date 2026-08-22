@@ -135,7 +135,7 @@ class FibRetracementPaneRenderer implements IPrimitivePaneRenderer {
           labelParts.join(' - '),
           { x: maxX - 5, y },
           {
-            font: '11px sans-serif',
+            font: this._drawing.style.labelFont,
             textColor: '#ffffff',
             backgroundColor: color + 'CC',
             padding: 3,

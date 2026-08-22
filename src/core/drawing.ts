@@ -84,7 +84,9 @@ export abstract class Drawing implements IDrawing {
   }
 
   set style(value: DrawingStyle) {
-    this._style = { ...value };
+    // Merge with the defaults so required fields like labelFont are never dropped when
+    // a caller assigns an incomplete style object (e.g. { lineColor }).
+    this._style = { ...DEFAULT_DRAWING_STYLE, ...value };
     this.requestUpdate();
   }
 
