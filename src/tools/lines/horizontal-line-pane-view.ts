@@ -63,11 +63,12 @@ class HorizontalLinePaneRenderer implements IPrimitivePaneRenderer {
         priceText,
         { x: viewport.width - 10, y },
         {
-          font: this._drawing.style.labelFont || '12px sans-serif',
+          font: this._drawing.style.labelFont,
           textColor: '#ffffff',
           backgroundColor: this._drawing.style.lineColor + 'CC',
           padding: 4,
           borderRadius: 3,
+          align: 'right',
         },
         pixelRatio
       );

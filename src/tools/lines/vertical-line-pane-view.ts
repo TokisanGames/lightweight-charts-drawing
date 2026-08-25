@@ -63,7 +63,7 @@ class VerticalLinePaneRenderer implements IPrimitivePaneRenderer {
         timeText,
         { x, y: viewport.height - 10 },
         {
-          font: this._drawing.style.labelFont || '12px sans-serif',
+          font: this._drawing.style.labelFont,
           textColor: '#ffffff',
           backgroundColor: this._drawing.style.lineColor + 'CC',
           padding: 4,

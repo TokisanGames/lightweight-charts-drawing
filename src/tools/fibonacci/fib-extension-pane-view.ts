@@ -82,7 +82,7 @@ class FibExtensionPaneRenderer implements IPrimitivePaneRenderer {
     for (const level of levels) {
       const price = priceC + range * level;
       const y = viewport.priceScale.priceToCoordinate(price);
-      if (y === null) continue;
+      if (y === null || pC.x >= viewport.width) continue;
 
       const color = FIB_COLORS[level] ?? this._drawing.style.lineColor;
       ctx.strokeStyle = color;
@@ -108,11 +108,12 @@ class FibExtensionPaneRenderer implements IPrimitivePaneRenderer {
           labelParts.join(' - '),
           { x: viewport.width - 5, y },
           {
-            font: '11px sans-serif',
+            font: this._drawing.style.labelFont,
             textColor: '#ffffff',
             backgroundColor: color + 'CC',
             padding: 3,
             borderRadius: 2,
+            align: 'right',
           },
           pixelRatio
         );

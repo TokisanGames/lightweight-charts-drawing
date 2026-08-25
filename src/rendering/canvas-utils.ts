@@ -234,6 +234,11 @@ export function drawText(
 
 /**
  * Draw a label with background
+ *
+ * The label is anchored at `position`. With `align: 'left'` (default) the
+ * label extends to the right of `position.x`; with `align: 'right'` it
+ * extends to the left, so it stays inside the viewport when positioned at
+ * `viewport.width - margin`.
  */
 export function drawLabel(
   ctx: CanvasRenderingContext2D,
@@ -245,6 +250,7 @@ export function drawLabel(
     backgroundColor?: string;
     padding?: number;
     borderRadius?: number;
+    align?: CanvasTextAlign;
   } = {},
   pixelRatio: number = 1
 ): void {
@@ -254,6 +260,7 @@ export function drawLabel(
     backgroundColor = 'rgba(0, 0, 0, 0.7)',
     padding = 4,
     borderRadius = 3,
+    align = 'left',
   } = style;
 
   ctx.save();
@@ -268,11 +275,14 @@ export function drawLabel(
   const pad = padding * pixelRatio;
   const radius = borderRadius * pixelRatio;
 
+  // For right alignment the box extends to the LEFT of position.x
+  const boxLeft = align === 'right' ? x - textWidth - pad * 2 : x - pad;
+
   // Draw background
   ctx.fillStyle = backgroundColor;
   ctx.beginPath();
   ctx.roundRect(
-    x - pad,
+    boxLeft,
     y - textHeight / 2 - pad,
     textWidth + pad * 2,
     textHeight + pad * 2,
@@ -282,7 +292,7 @@ export function drawLabel(
 
   // Draw text
   ctx.fillStyle = textColor;
-  ctx.textAlign = 'left';
+  ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   ctx.fillText(text, x, y);
 
