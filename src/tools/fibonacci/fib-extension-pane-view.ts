@@ -82,7 +82,7 @@ class FibExtensionPaneRenderer implements IPrimitivePaneRenderer {
     for (const level of levels) {
       const price = priceC + range * level;
       const y = viewport.priceScale.priceToCoordinate(price);
-      if (y === null) continue;
+      if (y === null || pC.x >= viewport.width) continue;
 
       const color = FIB_COLORS[level] ?? this._drawing.style.lineColor;
       ctx.strokeStyle = color;
